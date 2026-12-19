@@ -1,1 +1,41 @@
-<resources><string name="app_name" translatable="false">clearcalc</string></resources>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">clearcalc</string>
+    <string name="input">Calculation</string>
+    <string name="key_clear">Clear</string>
+    <string name="key_brackets">Brackets</string>
+    <string name="key_percent">Percent</string>
+    <string name="key_divide">Divided by</string>
+    <string name="key_times">Times</string>
+    <string name="key_minus">Minus</string>
+    <string name="key_plus">Plus</string>
+    <string name="key_decimal">Decimal point</string>
+    <string name="key_backspace">Delete last character</string>
+    <string name="key_equals">Equals</string>
+    <string name="vat_add">+ %1$s %% VAT</string>
+    <string name="vat_remove">− %1$s %% VAT</string>
+    <string name="vat_add_spoken">Add %1$s percent VAT</string>
+    <string name="vat_remove_spoken">Take out %1$s percent VAT</string>
+    <string name="vat_change_rate">Change VAT rate</string>
+    <string name="vat_amount">VAT %1$s</string>
+    <string name="vat_rate">VAT rate</string>
+    <string name="vat_rate_custom">Other rate</string>
+    <string name="vat_rate_percent">Rate in percent</string>
+    <string name="vat_rate_hint">0 to 100, up to two decimals</string>
+    <string name="history_edit">Edit calculation</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_clear_title">Clear history?</string>
+    <string name="history_clear_text">All saved calculations will be deleted. This can\'t be undone.</string>
+    <string name="copy_result">Copy result</string>
+    <string name="copied">Copied</string>
+    <string name="error_incomplete">The calculation is incomplete</string>
+    <string name="error_division">Can\'t divide by 0</string>
+    <string name="error_too_large">The result is too large</string>
+    <string name="menu">Menu</string>
+    <string name="info">Info</string>
+    <string name="info_text">Version %1$s\n\n© 2026 Timo Genzen. All rights reserved.\n\nThe source code is public to read and review at github.com/Unharmed1613/clearcalc. Any other use of the code requires written permission.\n\nclearcalc contains AndroidX and Kotlin libraries, licensed under the Apache License 2.0.\n\nNo ads, no account, no internet access. Your history stays on this device.</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+</resources>

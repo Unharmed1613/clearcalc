@@ -75,10 +75,14 @@ private fun typeParens(before: String): String {
 
 /** Turns pasted text such as "1.234,50 €" into an expression; anything unknown is dropped. */
 fun sanitizePaste(text: String, symbols: NumberSymbols): String = buildString {
-    for (c in text) {
+    text.forEachIndexed { i, c ->
         when (c) {
-            symbols.grouping -> Unit
             symbols.decimal -> append('.')
+            symbols.grouping -> {
+                // "1.234" groups thousands, "1234.5" from another app does not.
+                val digits = text.drop(i + 1).takeWhile { it.isDigit() }.length
+                if (c in ".," && digits != 3) append('.')
+            }
             in '0'..'9', '+', '-', '×', '÷', '%', '(', ')' -> append(c)
             '−', '–' -> append('-')
             '*', '·' -> append('×')

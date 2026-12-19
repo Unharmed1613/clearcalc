@@ -71,5 +71,9 @@ class InputEditorTest {
         assertEquals("1234.5", sanitizePaste("1,234.5", NumberSymbols('.', ',')))
         assertEquals("2×3-1÷4", sanitizePaste("2*3 − 1 / 4", german))
         assertEquals("", sanitizePaste("hello", german))
+        // A point that cannot separate thousands is a decimal point.
+        assertEquals("1234.5", sanitizePaste("1234.5", german))
+        assertEquals("1234567", sanitizePaste("1.234.567", german))
+        assertEquals("1234.5", sanitizePaste("1 234,5", NumberSymbols(',', ' ')))
     }
 }
