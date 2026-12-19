@@ -36,10 +36,28 @@ class CalculatorTest {
         assertEquals("-1", result("-0.333333333333×3", Carry(carry.text, carry.value)))
     }
 
+    @Test fun repeatingDecimalsStayExact() {
+        check("1÷3×3-1" to "0", "10÷3×3-10" to "0", "5÷(1÷3×3-1)" to "DivisionByZero", "2÷3+1÷3" to "1")
+        val one = (evaluate("1÷3×3") as Evaluation.Value).value
+        assertEquals("0", result("1-1", Carry("1", one)))
+        fun gross(expression: String) =
+            applyVat((evaluate(expression) as Evaluation.Value).value, BigDecimal("19"), VatMode.ADD).total.toPlainString()
+        assertEquals("7.74", gross("13÷12×6"))
+        assertEquals("6.55", gross("11÷6×3"))
+    }
+
+    @Test fun endlesslyContinuedCalculationsKeepWorking() {
+        var value = Fraction.of(BigDecimal.ONE)
+        repeat(20_000) { value = value / Fraction.of(BigDecimal("3.7")) * Fraction.of(BigDecimal("3.7")) + Fraction.of(BigDecimal("0.1")) }
+        assertEquals("2001", toCanonical(value))
+        repeat(2_000) { value = value / Fraction.of(BigDecimal(1 + it % 97)) * Fraction.of(BigDecimal(1 + it % 89)) }
+        assertEquals(value, Fraction.parse(value.toString()))
+    }
+
     @Test fun errors() = check(
         "5÷0" to "DivisionByZero", "5÷(2-2)" to "DivisionByZero", "5+" to "Incomplete", "" to "Incomplete",
         "(" to "Incomplete", "()" to "Incomplete", "-" to "Incomplete", "1.5E" to "Incomplete", "2)" to "Incomplete",
-        "9E9999×9E9999" to "TooLarge", "1E999999999999" to "TooLarge",
+        "9E999×9E999" to "TooLarge", "1E-999÷10" to "TooLarge", ".E20+1" to "Incomplete", "E5" to "Incomplete", "1E999999999999" to "TooLarge",
     )
 
     @Test fun largeAndSmallNumbersUsePowersOfTen() = check(
@@ -48,19 +66,19 @@ class CalculatorTest {
     )
 
     @Test fun vatIsAddedAndTakenOut() {
-        val added = applyVat(BigDecimal("250"), BigDecimal("19"), VatMode.ADD)
+        val added = applyVat(Fraction.of(BigDecimal("250")), BigDecimal("19"), VatMode.ADD)
         assertEquals("297.50" to "47.50", added.total.toPlainString() to added.tax.toPlainString())
-        val removed = applyVat(BigDecimal("297.50"), BigDecimal("19"), VatMode.REMOVE)
+        val removed = applyVat(Fraction.of(BigDecimal("297.50")), BigDecimal("19"), VatMode.REMOVE)
         assertEquals("250.00" to "47.50", removed.total.toPlainString() to removed.tax.toPlainString())
-        val negative = applyVat(BigDecimal("-100"), BigDecimal("19"), VatMode.ADD)
+        val negative = applyVat(Fraction.of(BigDecimal("-100")), BigDecimal("19"), VatMode.ADD)
         assertEquals("-119.00" to "-19.00", negative.total.toPlainString() to negative.tax.toPlainString())
-        assertEquals("0.13", applyVat(BigDecimal("0.125"), BigDecimal.ZERO, VatMode.ADD).total.toPlainString())
+        assertEquals("0.13", applyVat(Fraction.of(BigDecimal("0.125")), BigDecimal.ZERO, VatMode.ADD).total.toPlainString())
     }
 
     @Test fun netPlusTaxIsAlwaysGross() {
         for (cents in 1..2000) {
             val gross = BigDecimal(cents).movePointLeft(2)
-            val r = applyVat(gross, BigDecimal("7"), VatMode.REMOVE)
+            val r = applyVat(Fraction.of(gross), BigDecimal("7"), VatMode.REMOVE)
             assertEquals(gross, r.total + r.tax)
         }
     }

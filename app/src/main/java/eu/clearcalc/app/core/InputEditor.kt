@@ -1,8 +1,10 @@
 package eu.clearcalc.app.core
 
+/** [PARENS] picks the bracket that fits; [OPEN] and [CLOSE] come from hardware keyboards. */
 enum class Key(val char: Char) {
     D0('0'), D1('1'), D2('2'), D3('3'), D4('4'), D5('5'), D6('6'), D7('7'), D8('8'), D9('9'),
-    DECIMAL('.'), PLUS('+'), MINUS('-'), TIMES('×'), DIVIDE('÷'), PERCENT('%'), PARENS('('), BACKSPACE('<');
+    DECIMAL('.'), PLUS('+'), MINUS('-'), TIMES('×'), DIVIDE('÷'), PERCENT('%'),
+    OPEN('('), CLOSE(')'), PARENS('b'), BACKSPACE('<');
 
     val isDigit get() = char.isDigit()
     val isOperator get() = char in OPERATORS
@@ -18,21 +20,38 @@ private const val OPERATORS = "+-×÷"
 fun Input.press(key: Key): Input {
     val before = text.take(cursor)
     val after = text.drop(cursor)
+    if (key == Key.BACKSPACE) return Input(before.dropLast(1) + after, (cursor - 1).coerceAtLeast(0))
     val newBefore = when {
-        key == Key.BACKSPACE -> before.dropLast(1)
         key.isDigit -> typeDigit(before, after, key.char)
         key == Key.DECIMAL -> typeDecimal(before, after)
         key.isOperator -> typeOperator(before, key.char)
         key == Key.PERCENT -> if (endsValue(before) && before.last() != '%') "$before%" else before
-        else -> typeParens(before)
+        else -> typeBracket(before, key)
     }
-    if (newBefore.length > before.length && newBefore.length + after.length > MAX_INPUT) return this
-    return Input(newBefore + after, newBefore.length)
+    if (newBefore == before) return this
+    val newAfter = joinAfter(newBefore, after)
+    if (newBefore.length + newAfter.length > maxOf(MAX_INPUT, text.length)) return this
+    return Input(newBefore + newAfter, newBefore.length)
+}
+
+/** Keeps the expression valid when typing in the middle of it. */
+private fun joinAfter(before: String, after: String): String {
+    val next = after.firstOrNull() ?: return after
+    val last = before.lastOrNull() ?: return after
+    return when {
+        // "5|+3" and × gives "5×3".
+        last in OPERATORS && next in OPERATORS -> after.drop(1)
+        next == '(' && endsValue(before) -> "×$after"
+        last in ")%" && (next.isDigit() || next == '.') -> "×$after"
+        else -> after
+    }
 }
 
 private fun endsValue(before: String) = before.isNotEmpty() && (before.last().isDigit() || before.last() in ".)%")
 
-private fun numberBefore(before: String) = before.takeLastWhile { it.isDigit() || it == '.' || it == 'E' }
+private val NUMBER_AT_END = Regex("""[\d.]*(E-?\d*)?$""")
+
+private fun numberBefore(before: String) = NUMBER_AT_END.find(before)?.value.orEmpty()
 
 private fun typeDigit(before: String, after: String, digit: Char): String {
     val afterNumber = after.firstOrNull()?.let { it.isDigit() || it == '.' } == true
@@ -46,7 +65,7 @@ private fun typeDigit(before: String, after: String, digit: Char): String {
 private fun typeDecimal(before: String, after: String): String {
     val number = numberBefore(before) + after.takeWhile { it.isDigit() || it == '.' || it == 'E' }
     return when {
-        '.' in number || 'E' in number -> before
+        '.' in number || 'E' in numberBefore(before) -> before
         before.endsWith(')') || before.endsWith('%') -> "$before×0."
         before.lastOrNull()?.isDigit() == true -> "$before."
         else -> "${before}0."
@@ -64,29 +83,51 @@ private fun typeOperator(before: String, operator: Char): String {
     return if (endsValue(value)) value + operator else value
 }
 
-private fun typeParens(before: String): String {
+private fun typeBracket(before: String, key: Key): String {
     val open = before.count { it == '(' } - before.count { it == ')' }
     return when {
-        !endsValue(before) -> "$before("
-        open > 0 -> "$before)"
-        else -> "$before×("
+        key != Key.OPEN && open > 0 && endsValue(before) -> "$before)"
+        key == Key.CLOSE -> before
+        endsValue(before) -> "$before×("
+        else -> "$before("
     }
 }
 
+// A number with separators, then an optional power of ten. Spaces count only in front of a group of three digits.
+private val PASTED_NUMBER =
+    Regex("""([.,]?\d(?:[\d.,'’]|[ \u00A0\u202F](?=\d{3}(?!\d)))*)(?:[eE]([-−+]?)(\d{1,4})(?!\d))?""")
+private val GROUPED = Regex("""[1-9]\d{0,2}(\D\d{3})+""")
+
 /** Turns pasted text such as "1.234,50 €" into an expression; anything unknown is dropped. */
-fun sanitizePaste(text: String, symbols: NumberSymbols): String = buildString {
-    text.forEachIndexed { i, c ->
-        when (c) {
-            symbols.decimal -> append('.')
-            symbols.grouping -> {
-                // "1.234" groups thousands, "1234.5" from another app does not.
-                val digits = text.drop(i + 1).takeWhile { it.isDigit() }.length
-                if (c in ".," && digits != 3) append('.')
-            }
-            in '0'..'9', '+', '-', '×', '÷', '%', '(', ')' -> append(c)
-            '−', '–' -> append('-')
-            '*', '·' -> append('×')
-            '/', ':' -> append('÷')
+fun sanitizePaste(text: String, symbols: NumberSymbols): String {
+    val out = StringBuilder()
+    var pos = 0
+    while (pos < text.length) {
+        val number = PASTED_NUMBER.matchAt(text, pos)
+        if (number != null) {
+            val (mantissa, sign, exponent) = number.destructured
+            out.append(pastedNumber(mantissa, symbols.decimal))
+            if (exponent.isNotEmpty()) out.append('E').append(if (sign == "-" || sign == "−") "-" else "").append(exponent)
+            pos = number.range.last + 1
+            continue
         }
+        when (val c = text[pos]) {
+            '+', '-', '×', '÷', '%', '(', ')' -> out.append(c)
+            '−', '–' -> out.append('-')
+            '*', '·' -> out.append('×')
+            '/', ':' -> out.append('÷')
+        }
+        pos++
     }
-}.take(MAX_INPUT)
+    return out.toString().take(MAX_INPUT)
+}
+
+/** Decides which separators group thousands: "1.234" does on a German phone, "0.125" and "1234.5" can't. */
+private fun pastedNumber(raw: String, decimal: Char): String {
+    val number = raw.filter { it.isDigit() || it in ".," }
+    val lastSeparator = number.lastOrNull { !it.isDigit() } ?: return number
+    val other = if (lastSeparator == '.') ',' else '.'
+    if (other in number) return number.replace(other.toString(), "").replace(lastSeparator, '.')
+    val isDecimal = lastSeparator == decimal && number.count { it == lastSeparator } == 1
+    return if (!isDecimal && GROUPED.matches(number)) number.filter { it.isDigit() } else number.replace(lastSeparator, '.')
+}

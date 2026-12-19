@@ -2,6 +2,7 @@ package eu.clearcalc.app
 
 import eu.clearcalc.app.core.Carry
 import eu.clearcalc.app.core.Evaluation
+import eu.clearcalc.app.core.Fraction
 import eu.clearcalc.app.core.Input
 import eu.clearcalc.app.core.Key
 import eu.clearcalc.app.core.MAX_INPUT
@@ -14,7 +15,7 @@ import eu.clearcalc.app.data.HistoryEntry
 import java.math.BigDecimal
 
 /** A finished calculation on the display; [value] is exact, the entry's result is rounded. */
-data class Completed(val entry: HistoryEntry, val value: BigDecimal, val tax: String?)
+data class Completed(val entry: HistoryEntry, val value: Fraction, val tax: String?)
 
 /** The new state, and the entry for the history if a calculation was finished. */
 data class Step(val state: CalculatorState, val entry: HistoryEntry? = null)
@@ -58,12 +59,12 @@ data class CalculatorState(
         if (evaluation !is Evaluation.Value) return Step(copy(error = evaluation))
         val (total, tax) = applyVat(evaluation.value, rate, mode)
         val entry = entry(moneyText(total)).copy(vatRate = rate.toPlainString(), vatMode = mode)
-        return completeWith(entry, total, moneyText(tax))
+        return completeWith(entry, Fraction.of(total), moneyText(tax))
     }
 
     fun recall(entry: HistoryEntry): CalculatorState {
         val carry = if (entry.carryText != null && entry.carryValue != null) {
-            Carry(entry.carryText, BigDecimal(entry.carryValue))
+            Carry(entry.carryText, Fraction.parse(entry.carryValue))
         } else {
             null
         }
@@ -94,7 +95,7 @@ data class CalculatorState(
         )
     }
 
-    private fun completeWith(entry: HistoryEntry, value: BigDecimal, tax: String?) =
+    private fun completeWith(entry: HistoryEntry, value: Fraction, tax: String?) =
         Step(CalculatorState(Input(entry.expression), carry, Completed(entry, value, tax)), entry)
 
     /** For process death and rotation; error messages are not kept. */
@@ -108,13 +109,13 @@ data class CalculatorState(
         fun restore(saved: List<String?>?): CalculatorState {
             if (saved == null || saved.size != 9) return CalculatorState()
             val text = saved[0] ?: return CalculatorState()
-            val carry = saved[2]?.let { Carry(it, BigDecimal(saved[3])) }
+            val carry = saved[2]?.let { Carry(it, Fraction.parse(saved[3]!!)) }
             val completed = saved[4]?.let { result ->
                 val entry = HistoryEntry(
                     expression = text, result = result, vatRate = saved[5], vatMode = saved[6]?.let(VatMode::valueOf),
                     carryText = carry?.text, carryValue = carry?.value?.toString(),
                 )
-                Completed(entry, BigDecimal(saved[7]), saved[8])
+                Completed(entry, Fraction.parse(saved[7]!!), saved[8])
             }
             return CalculatorState(Input(text, saved[1]?.toIntOrNull() ?: text.length), carry, completed)
         }
@@ -125,7 +126,7 @@ private val MONEY_LIMIT = BigDecimal("1E15")
 
 /** Always two decimals, except for amounts too long to read. */
 private fun moneyText(value: BigDecimal): String =
-    if (value.abs() < MONEY_LIMIT) value.toPlainString() else toCanonical(value)
+    if (value.abs() < MONEY_LIMIT) value.toPlainString() else toCanonical(Fraction.of(value))
 
 /** True for "2+3" or "10%", false for a number on its own such as "-5". */
 private fun isCalculation(text: String): Boolean =

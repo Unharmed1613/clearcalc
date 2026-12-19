@@ -65,15 +65,40 @@ class InputEditorTest {
         assertEquals("1".repeat(99), type(long, Key.BACKSPACE))
     }
 
+    @Test fun typingInTheMiddleKeepsTheExpressionValid() {
+        assertEquals(Input("2×(2+3)", 1), Input("(2+3)", 0).press(Key.D2))
+        assertEquals(Input("(2+3)×4", 5), Input("(2+34", 4).press(Key.PARENS))
+        assertEquals(Input("5×3", 2), Input("5+3", 1).press(Key.TIMES))
+        assertEquals(Input("5%×3", 2), Input("53", 1).press(Key.PERCENT))
+        assertEquals(Input("1E-12×2", 5), Input("1E-12×2", 5).press(Key.DECIMAL))
+        assertEquals(Input("2(3", 1), Input("2×(3", 2).press(Key.BACKSPACE))
+    }
+
+    @Test fun bracketsFromAKeyboard() {
+        assertEquals("(2×(", type("(2", Key.OPEN))
+        assertEquals("(2)", type("(2", Key.CLOSE))
+        assertEquals("2", type("2", Key.CLOSE))
+    }
+
     @Test fun pasting() {
         val german = NumberSymbols(',', '.')
-        assertEquals("1234.5", sanitizePaste("1.234,5 €", german))
-        assertEquals("1234.5", sanitizePaste("1,234.5", NumberSymbols('.', ',')))
-        assertEquals("2×3-1÷4", sanitizePaste("2*3 − 1 / 4", german))
-        assertEquals("", sanitizePaste("hello", german))
-        // A point that cannot separate thousands is a decimal point.
-        assertEquals("1234.5", sanitizePaste("1234.5", german))
-        assertEquals("1234567", sanitizePaste("1.234.567", german))
-        assertEquals("1234.5", sanitizePaste("1 234,5", NumberSymbols(',', ' ')))
+        val english = NumberSymbols('.', ',')
+        fun check(symbols: NumberSymbols, vararg cases: Pair<String, String>) =
+            cases.forEach { (text, expected) -> assertEquals(text, expected, sanitizePaste(text, symbols)) }
+        check(
+            german,
+            "1.234,5 €" to "1234.5", "1.234" to "1234", "1.234.567" to "1234567", "0.125" to "0.125", "1234.567" to "1234.567",
+            "1234.5" to "1234.5", "1,234" to "1.234", "1,5E20" to "1.5E20", "1,5E−20" to "1.5E-20", "1E12" to "1E12",
+            "2*3 − 1 / 4" to "2×3-1÷4", "hello" to "", "1 234,5" to "1234.5", "Summe 5" to "5",
+        )
+        check(english, "1,234.5" to "1234.5", "1,234+1" to "1234+1", "1,234,567" to "1234567", "1.234" to "1.234", "1,5" to "1.5")
+    }
+
+    @Test fun copiedTextPastesBackUnchanged() {
+        for (symbols in listOf(NumberSymbols(',', '.'), NumberSymbols('.', ','), NumberSymbols(',', '\u202F'), NumberSymbols('.', '’'))) {
+            for (text in listOf("1234567.891", "1.5E20", "-1.5E-20", "1234.567+0.125×(2-3)÷4%", "1000", "0.001")) {
+                assertEquals(text, sanitizePaste(formatExpression(text, symbols), symbols))
+            }
+        }
     }
 }

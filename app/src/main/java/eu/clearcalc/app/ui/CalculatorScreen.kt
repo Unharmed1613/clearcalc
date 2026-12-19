@@ -67,19 +67,21 @@ fun CalculatorScreen(viewModel: CalculatorViewModel) {
         return true
     }
 
+    fun pressKey(key: Key) {
+        if (!(deleteSelection() && key == Key.BACKSPACE)) viewModel.update { press(key) }
+    }
+
     val display = @Composable { modifier: Modifier ->
         Column(modifier) {
             // The finished calculation is on the display already, so it is not repeated right above it.
             val newest = history.firstOrNull()
             val repeated = newest != null && newest.copy(id = 0) == state.completed?.entry
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-                History(
-                    if (repeated) history.drop(1) else history, symbols,
-                    onRecall = { entry -> viewModel.update { recall(entry) } },
-                    modifier = Modifier.fillMaxSize(),
-                )
-                Menu(onSelect = { dialog = it }, hasHistory = history.isNotEmpty(), Modifier.align(Alignment.TopEnd))
-            }
+            Menu(onSelect = { dialog = it }, hasHistory = history.isNotEmpty(), Modifier.align(Alignment.End))
+            History(
+                if (repeated) history.drop(1) else history, symbols,
+                onRecall = { entry -> viewModel.update { recall(entry) } },
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+            )
             Display(
                 state, selection, symbols,
                 onSelect = { range ->
@@ -87,6 +89,7 @@ fun CalculatorScreen(viewModel: CalculatorViewModel) {
                     selection = range
                 },
                 onEdit = { old, new -> viewModel.update { applyEdit(old, new, symbols) } },
+                onKey = ::pressKey,
                 onEquals = viewModel::finish,
                 onEditAgain = { viewModel.update { completed?.let { recall(it.entry) } ?: this } },
                 onCopy = { copy(context, it) },
@@ -97,7 +100,7 @@ fun CalculatorScreen(viewModel: CalculatorViewModel) {
         Keypad(
             decimal = symbols.decimal,
             vatRate = rate?.let { formatExpression(it.toPlainString(), symbols) },
-            onKey = { key -> if (!(deleteSelection() && key == Key.BACKSPACE)) viewModel.update { press(key) } },
+            onKey = ::pressKey,
             onClear = { viewModel.update { CalculatorState() } },
             onEquals = viewModel::finish,
             onVat = viewModel::vat,
@@ -131,12 +134,16 @@ fun CalculatorScreen(viewModel: CalculatorViewModel) {
     }
 }
 
-/** Pasting and hardware keyboards change the text directly; only valid characters get through. */
+/** Pasting, cutting and deleting with a hardware keyboard change the text directly. */
 private fun CalculatorState.applyEdit(old: TextFieldValue, new: TextFieldValue, symbols: NumberSymbols): CalculatorState {
     val start = old.selection.min
     val end = old.selection.max
     val kept = old.text.length - (end - start)
-    if (new.text.length < kept) return press(Key.BACKSPACE)
+    if (new.text.length < kept) {
+        // Backspace, Delete or a whole word: the range is what differs between the two texts.
+        val prefix = old.text.commonPrefixWith(new.text).length.coerceAtMost(new.selection.min)
+        return replace(prefix, prefix + old.text.length - new.text.length, "")
+    }
     val inserted = new.text.substring(start, start + new.text.length - kept)
     return replace(start, end, sanitizePaste(inserted, symbols))
 }
@@ -153,7 +160,7 @@ private fun copy(context: Context, text: String) {
 private fun Menu(onSelect: (Dialog) -> Unit, hasHistory: Boolean, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
     val colors = LocalClearColors.current
-    Box(modifier.background(colors.page)) {
+    Box(modifier) {
         IconButton(onClick = { open = true }) {
             Image(
                 painterResource(R.drawable.ic_more), stringResource(R.string.menu),

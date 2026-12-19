@@ -1,7 +1,7 @@
 package eu.clearcalc.app.ui
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -21,18 +21,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEvent
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.isShiftPressed
-import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextRange
@@ -47,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import eu.clearcalc.app.CalculatorState
 import eu.clearcalc.app.R
 import eu.clearcalc.app.core.Evaluation
+import eu.clearcalc.app.core.Key
 import eu.clearcalc.app.core.NumberSymbols
 import eu.clearcalc.app.core.VatMode
 import eu.clearcalc.app.core.format
@@ -91,6 +88,7 @@ fun Display(
     symbols: NumberSymbols,
     onSelect: (TextRange) -> Unit,
     onEdit: (old: TextFieldValue, new: TextFieldValue) -> Unit,
+    onKey: (Key) -> Unit,
     onEquals: () -> Unit,
     onEditAgain: () -> Unit,
     onCopy: (String) -> Unit,
@@ -101,16 +99,17 @@ fun Display(
     val done = state.completed
     Column(modifier) {
         if (done == null) {
-            InputField(state, selection, symbols, onSelect, onEdit, onEquals, line)
+            InputField(state, selection, symbols, onSelect, onEdit, onKey, onEquals, line)
         } else {
-            Text(
+            BasicText(
                 calculationText(done.entry, symbols),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(onClickLabel = stringResource(R.string.history_edit), onClick = onEditAgain)
                     .padding(horizontal = 20.dp),
-                color = colors.body, fontSize = 24.sp, lineHeight = 32.sp, textAlign = TextAlign.End,
+                style = TextStyle(color = colors.body, textAlign = TextAlign.End),
                 maxLines = 1, overflow = TextOverflow.StartEllipsis,
+                autoSize = TextAutoSize.StepBased(12.sp, 24.sp, 1.sp),
             )
         }
 
@@ -131,18 +130,19 @@ fun Display(
             val copy = if (text.isEmpty()) {
                 Modifier
             } else {
-                Modifier.combinedClickable(
-                    onLongClickLabel = stringResource(R.string.copy_result), onLongClick = { onCopy(text) }, onClick = {},
-                )
+                val label = stringResource(R.string.copy_result)
+                Modifier
+                    .pointerInput(text) { detectTapGestures(onLongPress = { onCopy(text) }) }
+                    .semantics { onLongClick(label) { onCopy(text); true } }
             }
             BasicText(
                 text,
                 modifier = Modifier.fillMaxWidth().then(copy).padding(horizontal = 20.dp).heightIn(min = 60.dp)
                     .then(if (done != null) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier),
-                style = TextStyle(color = if (done != null) colors.heading else colors.mark, textAlign = TextAlign.End),
+                style = TextStyle(color = colors.heading, textAlign = TextAlign.End),
                 maxLines = 1,
                 softWrap = false,
-                autoSize = TextAutoSize.StepBased(14.sp, if (done != null) 48.sp else 32.sp, 1.sp),
+                autoSize = TextAutoSize.StepBased(14.sp, if (done != null) 48.sp else 28.sp, 1.sp),
             )
         }
         Text(
@@ -162,6 +162,7 @@ private fun InputField(
     symbols: NumberSymbols,
     onSelect: (TextRange) -> Unit,
     onEdit: (old: TextFieldValue, new: TextFieldValue) -> Unit,
+    onKey: (Key) -> Unit,
     onEquals: () -> Unit,
     modifier: Modifier,
 ) {
@@ -176,9 +177,8 @@ private fun InputField(
             onValueChange = { if (it.text == value.text) onSelect(it.selection) else onEdit(value, it) },
             modifier = modifier
                 .focusRequester(focus)
-                .onPreviewKeyEvent { event ->
-                    if (event.isEquals() && event.type == KeyEventType.KeyDown) onEquals()
-                    event.isEquals()
+                .onPreviewKeyEvent {
+                    handleHardwareKey(it.nativeKeyEvent, symbols.decimal, handleBackspace = false, onKey, onEquals)
                 }
                 .semantics { contentDescription = description },
             singleLine = true,
@@ -191,9 +191,6 @@ private fun InputField(
         )
     }
 }
-
-private fun KeyEvent.isEquals() =
-    key == Key.Enter || key == Key.NumPadEnter || (key == Key.Equals && !isShiftPressed)
 
 private fun IntArray.asMapping() = object : OffsetMapping {
     override fun originalToTransformed(offset: Int) = this@asMapping[offset]

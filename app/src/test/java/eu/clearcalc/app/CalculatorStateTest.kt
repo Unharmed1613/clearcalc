@@ -112,6 +112,11 @@ class CalculatorStateTest {
         assertEquals(2, state.input.cursor)
     }
 
+    @Test fun damagedPowerOfTenIsIncomplete() {
+        assertNull(CalculatorState().replace(0, 0, ".E21+").preview)
+        assertEquals(Evaluation.Incomplete, CalculatorState().replace(0, 0, ".E21+").finish().state.error)
+    }
+
     @Test fun rates() {
         assertEquals("7.7", parseRate("7,70")?.toPlainString())
         assertEquals("20", parseRate(" 20 ")?.toPlainString())

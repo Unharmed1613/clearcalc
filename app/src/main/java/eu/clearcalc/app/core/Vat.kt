@@ -1,29 +1,25 @@
 package eu.clearcalc.app.core
 
 import java.math.BigDecimal
-import java.math.MathContext
-import java.math.RoundingMode
 
 enum class VatMode { ADD, REMOVE }
 
 /** [total] is gross after [VatMode.ADD] and net after [VatMode.REMOVE]; both values have two decimals. */
 data class VatResult(val total: BigDecimal, val tax: BigDecimal)
 
-fun applyVat(amount: BigDecimal, ratePercent: BigDecimal, mode: VatMode): VatResult {
-    val factor = BigDecimal.ONE + ratePercent.movePointLeft(2)
+fun applyVat(amount: Fraction, ratePercent: BigDecimal, mode: VatMode): VatResult {
+    val factor = Fraction.of(BigDecimal.ONE + ratePercent.movePointLeft(2))
     return when (mode) {
         VatMode.ADD -> {
-            val gross = amount.multiply(factor)
+            val gross = amount * factor
             VatResult(gross.toCents(), (gross - amount).toCents())
         }
         VatMode.REMOVE -> {
-            val net = amount.divide(factor, MathContext.DECIMAL128).toCents()
-            VatResult(net, (amount.toCents() - net))
+            val net = (amount / factor).toCents()
+            VatResult(net, amount.toCents() - net)
         }
     }
 }
-
-private fun BigDecimal.toCents(): BigDecimal = setScale(2, RoundingMode.HALF_UP)
 
 private val RATE = Regex("""\d{1,3}([.,]\d{1,2})?""")
 

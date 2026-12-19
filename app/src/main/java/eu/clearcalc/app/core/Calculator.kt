@@ -3,7 +3,6 @@ package eu.clearcalc.app.core
 import java.math.BigDecimal
 import java.math.MathContext
 import java.math.RoundingMode
-import kotlin.math.abs
 
 /*
  * Expressions are strings of 0-9 . + - × ÷ % ( ) and E for powers of ten ("1.5E-20").
@@ -14,12 +13,13 @@ import kotlin.math.abs
  * The exact value behind a rounded result that the user continues with. It replaces the first
  * number of the expression as long as that number still reads [text], so 1÷3 = ×3 gives 1.
  */
-data class Carry(val text: String, val value: BigDecimal)
+data class Carry(val text: String, val value: Fraction)
 
 sealed interface Evaluation {
-    data class Value(val value: BigDecimal) : Evaluation
+    data class Value(val value: Fraction) : Evaluation
     data object Incomplete : Evaluation
     data object DivisionByZero : Evaluation
+    /** Beyond 1E999 or, close to zero, 1E-999. */
     data object TooLarge : Evaluation
 }
 
@@ -37,9 +37,8 @@ fun evaluate(expression: String, carry: Carry? = null): Evaluation = try {
 private class IncompleteException : Exception()
 private class DivisionByZeroException : Exception()
 
-private val PRECISION = MathContext.DECIMAL128
-private const val MAX_EXPONENT = 9999
-private val HUNDRED = BigDecimal(100)
+private const val MAX_EXPONENT = 999
+private val HUNDRED = Fraction.of(BigDecimal(100))
 
 /** Number literals, shared with the display formatting. */
 internal val NUMBER = Regex("""\d*\.?\d*(E-?\d*)?""")
@@ -48,9 +47,9 @@ private class Parser(private val text: String, private val carry: Carry?) {
     private var pos = 0
     private var firstNumber = true
 
-    private class Term(val value: BigDecimal, val isPlainPercent: Boolean)
+    private class Term(val value: Fraction, val isPlainPercent: Boolean)
 
-    fun parse(): BigDecimal {
+    fun parse(): Fraction {
         val value = sum()
         if (pos < text.length) throw IncompleteException()
         return value
@@ -58,19 +57,16 @@ private class Parser(private val text: String, private val carry: Carry?) {
 
     private fun peek(): Char? = text.getOrNull(pos)
 
-    private fun sum(): BigDecimal {
+    private fun sum(): Fraction {
         var left = product().value
         while (true) {
-            val sign = when (peek()) {
-                '+' -> BigDecimal.ONE
-                '-' -> BigDecimal.ONE.negate()
-                else -> return left
-            }
+            val operator = peek()
+            if (operator != '+' && operator != '-') return left
             pos++
             val right = product()
             // "250 + 19 %" means 19 % of 250, "100 + 10 % × 50" just multiplies.
-            val amount = if (right.isPlainPercent) left.multiply(right.value, PRECISION) else right.value
-            left = left.add(amount.multiply(sign), PRECISION).checked()
+            val amount = if (right.isPlainPercent) left * right.value else right.value
+            left = (if (operator == '+') left + amount else left - amount).checked()
         }
     }
 
@@ -82,10 +78,10 @@ private class Parser(private val text: String, private val carry: Carry?) {
             pos++
             val right = factor().value
             val value = if (operator == '×') {
-                left.value.multiply(right, PRECISION)
+                left.value * right
             } else {
-                if (right.signum() == 0) throw DivisionByZeroException()
-                left.value.divide(right, PRECISION)
+                if (right.signum == 0) throw DivisionByZeroException()
+                left.value / right
             }
             left = Term(value.checked(), isPlainPercent = false)
         }
@@ -95,19 +91,19 @@ private class Parser(private val text: String, private val carry: Carry?) {
         if (peek() == '-') {
             pos++
             val inner = factor()
-            return Term(inner.value.negate(), inner.isPlainPercent)
+            return Term(-inner.value, inner.isPlainPercent)
         }
         var value = if (peek() == '(') brackets() else number()
         var percent = false
         while (peek() == '%') {
             pos++
-            value = value.divide(HUNDRED, PRECISION)
+            value = value / HUNDRED
             percent = true
         }
         return Term(value, percent)
     }
 
-    private fun brackets(): BigDecimal {
+    private fun brackets(): Fraction {
         pos++
         val value = sum()
         when (peek()) {
@@ -118,10 +114,10 @@ private class Parser(private val text: String, private val carry: Carry?) {
         return value
     }
 
-    private fun number(): BigDecimal {
+    private fun number(): Fraction {
         val literal = NUMBER.matchAt(text, pos)?.value.orEmpty()
         val exponent = literal.substringAfter('E', "0")
-        if (literal.none { it.isDigit() } || literal.startsWith('E') || exponent.isEmpty() || exponent == "-") {
+        if (literal.substringBefore('E').none { it.isDigit() } || exponent.isEmpty() || exponent == "-") {
             throw IncompleteException()
         }
         pos += literal.length
@@ -131,11 +127,13 @@ private class Parser(private val text: String, private val carry: Carry?) {
         if ((exponent.toIntOrNull() ?: Int.MAX_VALUE).let { it !in -MAX_EXPONENT..MAX_EXPONENT }) {
             throw ArithmeticException("exponent")
         }
-        return BigDecimal(literal)
+        return Fraction.of(BigDecimal(literal)).checked()
     }
 
-    private fun BigDecimal.checked(): BigDecimal {
-        if (signum() != 0 && abs(precision() - scale().toLong() - 1) > MAX_EXPONENT) throw ArithmeticException("range")
+    private fun Fraction.checked(): Fraction {
+        if (signum == 0) return this
+        val rounded = round(MathContext.DECIMAL32)
+        if (rounded.precision() - rounded.scale() - 1 !in -MAX_EXPONENT..MAX_EXPONENT) throw ArithmeticException("range")
         return this
     }
 }
@@ -143,8 +141,8 @@ private class Parser(private val text: String, private val carry: Carry?) {
 private const val MAX_DIGITS = 12
 
 /** At most 12 significant digits, no trailing zeros, powers of ten for very large and very small numbers. */
-fun toCanonical(value: BigDecimal): String {
-    if (value.signum() == 0) return "0"
+fun toCanonical(value: Fraction): String {
+    if (value.signum == 0) return "0"
     val rounded = value.round(MathContext(MAX_DIGITS, RoundingMode.HALF_UP)).stripTrailingZeros()
     val exponent = rounded.precision() - rounded.scale() - 1
     if (exponent in -9..<MAX_DIGITS) return rounded.toPlainString()
