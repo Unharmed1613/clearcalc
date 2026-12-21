@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "clearcalc"
+rootProject.name = "clearsum"
 include(":app")

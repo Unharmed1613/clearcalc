@@ -1,13 +1,13 @@
-package eu.clearcalc.app
+package eu.clearsum.app
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import eu.clearcalc.app.core.VatMode
-import eu.clearcalc.app.data.HistoryDb
-import eu.clearcalc.app.data.HistoryEntry
-import eu.clearcalc.app.data.VatSettings
+import eu.clearsum.app.core.VatMode
+import eu.clearsum.app.data.HistoryDb
+import eu.clearsum.app.data.HistoryEntry
+import eu.clearsum.app.data.VatSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

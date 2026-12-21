@@ -1,17 +1,17 @@
-package eu.clearcalc.app
+package eu.clearsum.app
 
-import eu.clearcalc.app.core.Carry
-import eu.clearcalc.app.core.Evaluation
-import eu.clearcalc.app.core.Fraction
-import eu.clearcalc.app.core.Input
-import eu.clearcalc.app.core.Key
-import eu.clearcalc.app.core.MAX_INPUT
-import eu.clearcalc.app.core.VatMode
-import eu.clearcalc.app.core.applyVat
-import eu.clearcalc.app.core.evaluate
-import eu.clearcalc.app.core.press
-import eu.clearcalc.app.core.toCanonical
-import eu.clearcalc.app.data.HistoryEntry
+import eu.clearsum.app.core.Carry
+import eu.clearsum.app.core.Evaluation
+import eu.clearsum.app.core.Fraction
+import eu.clearsum.app.core.Input
+import eu.clearsum.app.core.Key
+import eu.clearsum.app.core.MAX_INPUT
+import eu.clearsum.app.core.VatMode
+import eu.clearsum.app.core.applyVat
+import eu.clearsum.app.core.evaluate
+import eu.clearsum.app.core.press
+import eu.clearsum.app.core.toCanonical
+import eu.clearsum.app.data.HistoryEntry
 import java.math.BigDecimal
 
 /** A finished calculation on the display; [value] is exact, the entry's result is rounded. */

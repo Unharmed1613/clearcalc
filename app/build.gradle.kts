@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "eu.clearcalc.app"
+    namespace = "eu.clearsum.app"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId = "eu.clearcalc.app"
+        applicationId = "eu.clearsum.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

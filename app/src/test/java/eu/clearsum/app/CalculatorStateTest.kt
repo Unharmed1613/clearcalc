@@ -1,9 +1,9 @@
-package eu.clearcalc.app
+package eu.clearsum.app
 
-import eu.clearcalc.app.core.Evaluation
-import eu.clearcalc.app.core.Key
-import eu.clearcalc.app.core.VatMode
-import eu.clearcalc.app.core.parseRate
+import eu.clearsum.app.core.Evaluation
+import eu.clearsum.app.core.Key
+import eu.clearsum.app.core.VatMode
+import eu.clearsum.app.core.parseRate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

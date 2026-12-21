@@ -1,4 +1,4 @@
-package eu.clearcalc.app.core
+package eu.clearsum.app.core
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

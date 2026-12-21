@@ -1,4 +1,4 @@
-package eu.clearcalc.app.data
+package eu.clearsum.app.data
 
 import android.content.Context
 import androidx.room.Dao
@@ -10,7 +10,7 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Transaction
-import eu.clearcalc.app.core.VatMode
+import eu.clearsum.app.core.VatMode
 import kotlinx.coroutines.flow.Flow
 
 /**

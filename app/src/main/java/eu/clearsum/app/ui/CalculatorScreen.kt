@@ -1,4 +1,4 @@
-package eu.clearcalc.app.ui
+package eu.clearsum.app.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -37,14 +37,14 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import eu.clearcalc.app.CalculatorState
-import eu.clearcalc.app.CalculatorViewModel
-import eu.clearcalc.app.R
-import eu.clearcalc.app.core.Key
-import eu.clearcalc.app.core.NumberSymbols
-import eu.clearcalc.app.core.formatExpression
-import eu.clearcalc.app.core.sanitizePaste
-import eu.clearcalc.app.ui.theme.LocalClearColors
+import eu.clearsum.app.CalculatorState
+import eu.clearsum.app.CalculatorViewModel
+import eu.clearsum.app.R
+import eu.clearsum.app.core.Key
+import eu.clearsum.app.core.NumberSymbols
+import eu.clearsum.app.core.formatExpression
+import eu.clearsum.app.core.sanitizePaste
+import eu.clearsum.app.ui.theme.LocalClearColors
 
 private enum class Dialog { CLEAR_HISTORY, VAT_RATE, INFO }
 

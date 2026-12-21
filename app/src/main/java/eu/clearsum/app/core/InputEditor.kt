@@ -1,4 +1,4 @@
-package eu.clearcalc.app.core
+package eu.clearsum.app.core
 
 /** [PARENS] picks the bracket that fits; [OPEN] and [CLOSE] come from hardware keyboards. */
 enum class Key(val char: Char) {

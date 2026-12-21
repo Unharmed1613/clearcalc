@@ -1,4 +1,4 @@
-package eu.clearcalc.app.core
+package eu.clearsum.app.core
 
 import java.math.BigDecimal
 import java.math.MathContext

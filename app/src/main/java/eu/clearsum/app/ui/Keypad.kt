@@ -1,4 +1,4 @@
-package eu.clearcalc.app.ui
+package eu.clearsum.app.ui
 
 import android.view.HapticFeedbackConstants
 import androidx.annotation.StringRes
@@ -32,10 +32,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import eu.clearcalc.app.R
-import eu.clearcalc.app.core.Key
-import eu.clearcalc.app.core.VatMode
-import eu.clearcalc.app.ui.theme.LocalClearColors
+import eu.clearsum.app.R
+import eu.clearsum.app.core.Key
+import eu.clearsum.app.core.VatMode
+import eu.clearsum.app.ui.theme.LocalClearColors
 
 /** Height of the VAT row compared with a row of keys. */
 const val VAT_ROW = 0.62f

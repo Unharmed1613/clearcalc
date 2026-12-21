@@ -1,4 +1,4 @@
-package eu.clearcalc.app.ui
+package eu.clearsum.app.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,11 +26,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import eu.clearcalc.app.R
-import eu.clearcalc.app.core.NumberSymbols
-import eu.clearcalc.app.core.formatExpression
-import eu.clearcalc.app.core.parseRate
-import eu.clearcalc.app.data.VatSettings
+import eu.clearsum.app.R
+import eu.clearsum.app.core.NumberSymbols
+import eu.clearsum.app.core.formatExpression
+import eu.clearsum.app.core.parseRate
+import eu.clearsum.app.data.VatSettings
 import java.math.BigDecimal
 
 @Composable

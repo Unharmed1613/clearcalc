@@ -1,4 +1,4 @@
-package eu.clearcalc.app.ui
+package eu.clearsum.app.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -40,16 +40,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import eu.clearcalc.app.CalculatorState
-import eu.clearcalc.app.R
-import eu.clearcalc.app.core.Evaluation
-import eu.clearcalc.app.core.Key
-import eu.clearcalc.app.core.NumberSymbols
-import eu.clearcalc.app.core.VatMode
-import eu.clearcalc.app.core.format
-import eu.clearcalc.app.core.formatExpression
-import eu.clearcalc.app.data.HistoryEntry
-import eu.clearcalc.app.ui.theme.LocalClearColors
+import eu.clearsum.app.CalculatorState
+import eu.clearsum.app.R
+import eu.clearsum.app.core.Evaluation
+import eu.clearsum.app.core.Key
+import eu.clearsum.app.core.NumberSymbols
+import eu.clearsum.app.core.VatMode
+import eu.clearsum.app.core.format
+import eu.clearsum.app.core.formatExpression
+import eu.clearsum.app.data.HistoryEntry
+import eu.clearsum.app.ui.theme.LocalClearColors
 import kotlinx.coroutines.awaitCancellation
 
 /** "250 + 19 % MwSt." or "(100 + 150) + 19 % MwSt." */

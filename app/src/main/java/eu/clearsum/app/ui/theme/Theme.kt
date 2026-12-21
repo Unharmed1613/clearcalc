@@ -1,4 +1,4 @@
-package eu.clearcalc.app.ui.theme
+package eu.clearsum.app.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -38,7 +38,7 @@ private val Dark = ClearColors(
 val LocalClearColors = staticCompositionLocalOf { Light }
 
 @Composable
-fun ClearCalcTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+fun ClearSumTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val c = if (darkTheme) Dark else Light
     val base = if (darkTheme) darkColorScheme() else lightColorScheme()
     // Only menus and dialogs use Material colors.

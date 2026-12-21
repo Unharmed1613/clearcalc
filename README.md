@@ -1,4 +1,4 @@
-# clearcalc
+# clearsum
 
 A plain calculator for Android with a history and VAT keys. No ads, no account, no tracking, no internet permission.
 

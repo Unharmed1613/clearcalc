@@ -1,7 +1,7 @@
-package eu.clearcalc.app.ui
+package eu.clearsum.app.ui
 
 import android.view.KeyEvent
-import eu.clearcalc.app.core.Key
+import eu.clearsum.app.core.Key
 
 /**
  * Maps a hardware keyboard to the same actions as the keypad; returns true if the key was used.
