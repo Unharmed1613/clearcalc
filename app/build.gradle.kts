@@ -21,7 +21,7 @@ android {
         applicationId = "eu.clearsum.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        versionCode = 2
         versionName = "1.0"
     }
 
@@ -32,7 +32,7 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
-        // Upload key for Google Play, which signs the delivered app with its own key.
+        // App signing key, shared by the Play bundle and the website APK; Google Play holds a copy.
         // Key and password are kept outside the repo: appSigning.keystoreProperties in local.properties
         // names the file with storeFile (relative to that file), passwords and alias.
         // Without that entry release builds are left unsigned.
@@ -94,8 +94,16 @@ dependencies {
     testImplementation(libs.junit)
 }
 
+// APK for the website (apk/clearsum-release.apk, ignored by Git).
+val copyReleaseApk = tasks.register<Copy>("copyReleaseApk") {
+    from(layout.buildDirectory.dir("outputs/apk/release")) { include("*.apk") }
+    into(rootProject.layout.projectDirectory.dir("apk"))
+    rename { "clearsum-release.apk" }
+}
+tasks.matching { it.name == "assembleRelease" }.configureEach { finalizedBy(copyReleaseApk) }
+
 // Copy the Play Store app bundle to playStore.bundleDir from local.properties, else to apk/,
-// named with version name and code (clearsum-1.0-1.aab).
+// named with version name and code (clearsum-1.0-2.aab).
 val copyReleaseBundle = tasks.register<Copy>("copyReleaseBundle") {
     from(layout.buildDirectory.dir("outputs/bundle/release")) { include("*.aab") }
     into(localProperties.getProperty("playStore.bundleDir")?.let { file(it) } ?: rootProject.file("apk"))
