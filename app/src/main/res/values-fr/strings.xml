@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input">Calcul</string>
+    <string name="key_clear">Tout effacer</string>
+    <string name="key_brackets">Parenthèses</string>
+    <string name="key_percent">Pour cent</string>
+    <string name="key_divide">Divisé par</string>
+    <string name="key_times">Fois</string>
+    <string name="key_minus">Moins</string>
+    <string name="key_plus">Plus</string>
+    <string name="key_decimal">Virgule</string>
+    <string name="key_backspace">Supprimer le dernier caractère</string>
+    <string name="key_equals">Égal</string>
+    <string name="vat_add">+ %1$s %% TVA</string>
+    <string name="vat_remove">− %1$s %% TVA</string>
+    <string name="vat_add_spoken">Ajouter %1$s pour cent de TVA</string>
+    <string name="vat_remove_spoken">Retirer %1$s pour cent de TVA</string>
+    <string name="vat_change_rate">Modifier le taux de TVA</string>
+    <string name="vat_amount">TVA %1$s</string>
+    <string name="vat_rate">Taux de TVA</string>
+    <string name="vat_rate_custom">Autre taux</string>
+    <string name="vat_rate_percent">Taux en pour cent</string>
+    <string name="vat_rate_hint">De 0 à 100, deux décimales au maximum</string>
+    <string name="history_edit">Modifier le calcul</string>
+    <string name="history_clear">Effacer l’historique</string>
+    <string name="history_clear_title">Effacer l’historique ?</string>
+    <string name="history_clear_text">Tous les calculs enregistrés seront supprimés. Cette action est irréversible.</string>
+    <string name="copy_result">Copier le résultat</string>
+    <string name="copied">Copié</string>
+    <string name="error_incomplete">Le calcul est incomplet</string>
+    <string name="error_division">Impossible de diviser par 0</string>
+    <string name="error_too_large">Le nombre est trop grand ou trop petit</string>
+    <string name="menu">Menu</string>
+    <string name="save">Enregistrer</string>
+    <string name="delete">Supprimer</string>
+    <string name="cancel">Annuler</string>
+</resources>

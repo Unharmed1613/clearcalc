@@ -25,7 +25,7 @@ private val RATE = Regex("""\d{1,3}([.,]\d{1,2})?""")
 
 /** A VAT rate from 0 to 100 with at most two decimals, or null. */
 fun parseRate(text: String): BigDecimal? {
-    val trimmed = text.trim()
+    val trimmed = toLatinDigits(text.trim(), decimal = '.')
     if (!RATE.matches(trimmed)) return null
     val rate = BigDecimal(trimmed.replace(',', '.'))
     if (rate > BigDecimal(100)) return null

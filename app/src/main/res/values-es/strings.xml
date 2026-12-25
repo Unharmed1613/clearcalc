@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input">Cálculo</string>
+    <string name="key_clear">Borrar todo</string>
+    <string name="key_brackets">Paréntesis</string>
+    <string name="key_percent">Por ciento</string>
+    <string name="key_divide">Dividido entre</string>
+    <string name="key_times">Por</string>
+    <string name="key_minus">Menos</string>
+    <string name="key_plus">Más</string>
+    <string name="key_decimal">Separador decimal</string>
+    <string name="key_backspace">Borrar el último carácter</string>
+    <string name="key_equals">Igual</string>
+    <string name="vat_add">+ %1$s %% IVA</string>
+    <string name="vat_remove">− %1$s %% IVA</string>
+    <string name="vat_add_spoken">Sumar %1$s por ciento de IVA</string>
+    <string name="vat_remove_spoken">Descontar %1$s por ciento de IVA</string>
+    <string name="vat_change_rate">Cambiar el tipo de IVA</string>
+    <string name="vat_amount">IVA %1$s</string>
+    <string name="vat_rate">Tipo de IVA</string>
+    <string name="vat_rate_custom">Otro tipo</string>
+    <string name="vat_rate_percent">Tipo en porcentaje</string>
+    <string name="vat_rate_hint">De 0 a 100, con dos decimales como máximo</string>
+    <string name="history_edit">Editar cálculo</string>
+    <string name="history_clear">Borrar historial</string>
+    <string name="history_clear_title">¿Borrar el historial?</string>
+    <string name="history_clear_text">Se eliminarán todos los cálculos guardados. Esta acción no se puede deshacer.</string>
+    <string name="copy_result">Copiar resultado</string>
+    <string name="copied">Copiado</string>
+    <string name="error_incomplete">El cálculo está incompleto</string>
+    <string name="error_division">No se puede dividir entre 0</string>
+    <string name="error_too_large">El número es demasiado grande o demasiado pequeño</string>
+    <string name="menu">Menú</string>
+    <string name="save">Guardar</string>
+    <string name="delete">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+</resources>

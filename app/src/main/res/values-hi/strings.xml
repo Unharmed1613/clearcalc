@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input">गणना</string>
+    <string name="key_clear">सब मिटाएँ</string>
+    <string name="key_brackets">कोष्ठक</string>
+    <string name="key_percent">प्रतिशत</string>
+    <string name="key_divide">भाग</string>
+    <string name="key_times">गुणा</string>
+    <string name="key_minus">घटाएँ</string>
+    <string name="key_plus">जोड़ें</string>
+    <string name="key_decimal">दशमलव बिंदु</string>
+    <string name="key_backspace">आखिरी अक्षर मिटाएँ</string>
+    <string name="key_equals">बराबर</string>
+    <string name="vat_add">+ %1$s %% VAT</string>
+    <string name="vat_remove">− %1$s %% VAT</string>
+    <string name="vat_add_spoken">%1$s प्रतिशत VAT जोड़ें</string>
+    <string name="vat_remove_spoken">%1$s प्रतिशत VAT निकालें</string>
+    <string name="vat_change_rate">VAT दर बदलें</string>
+    <string name="vat_amount">VAT %1$s</string>
+    <string name="vat_rate">VAT दर</string>
+    <string name="vat_rate_custom">दूसरी दर</string>
+    <string name="vat_rate_percent">दर प्रतिशत में</string>
+    <string name="vat_rate_hint">0 से 100, दशमलव के बाद ज़्यादा से ज़्यादा दो अंक</string>
+    <string name="history_edit">गणना बदलें</string>
+    <string name="history_clear">इतिहास मिटाएँ</string>
+    <string name="history_clear_title">इतिहास मिटाएँ?</string>
+    <string name="history_clear_text">सहेजी गई सभी गणनाएँ हटा दी जाएँगी। इसे वापस नहीं लाया जा सकता।</string>
+    <string name="copy_result">नतीजा कॉपी करें</string>
+    <string name="copied">कॉपी हो गया</string>
+    <string name="error_incomplete">गणना अधूरी है</string>
+    <string name="error_division">0 से भाग नहीं दिया जा सकता</string>
+    <string name="error_too_large">संख्या बहुत बड़ी या बहुत छोटी है</string>
+    <string name="menu">मेन्यू</string>
+    <string name="save">सहेजें</string>
+    <string name="delete">हटाएँ</string>
+    <string name="cancel">रद्द करें</string>
+</resources>

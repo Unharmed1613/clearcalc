@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input">Izračun</string>
+    <string name="key_clear">Počisti vse</string>
+    <string name="key_brackets">Oklepaji</string>
+    <string name="key_percent">Odstotek</string>
+    <string name="key_divide">Deljeno z</string>
+    <string name="key_times">Krat</string>
+    <string name="key_minus">Minus</string>
+    <string name="key_plus">Plus</string>
+    <string name="key_decimal">Decimalna vejica</string>
+    <string name="key_backspace">Izbriši zadnji znak</string>
+    <string name="key_equals">Je enako</string>
+    <string name="vat_add">+ %1$s %% DDV</string>
+    <string name="vat_remove">− %1$s %% DDV</string>
+    <string name="vat_add_spoken">Prištej %1$s odstotkov DDV</string>
+    <string name="vat_remove_spoken">Izloči %1$s odstotkov DDV</string>
+    <string name="vat_change_rate">Spremeni stopnjo DDV</string>
+    <string name="vat_amount">DDV %1$s</string>
+    <string name="vat_rate">Stopnja DDV</string>
+    <string name="vat_rate_custom">Druga stopnja</string>
+    <string name="vat_rate_percent">Stopnja v odstotkih</string>
+    <string name="vat_rate_hint">Od 0 do 100, največ dve decimalni mesti</string>
+    <string name="history_edit">Uredi izračun</string>
+    <string name="history_clear">Počisti zgodovino</string>
+    <string name="history_clear_title">Počistim zgodovino?</string>
+    <string name="history_clear_text">Vsi shranjeni izračuni bodo izbrisani. Tega ni mogoče razveljaviti.</string>
+    <string name="copy_result">Kopiraj rezultat</string>
+    <string name="copied">Kopirano</string>
+    <string name="error_incomplete">Izračun ni popoln</string>
+    <string name="error_division">Deljenje z 0 ni mogoče</string>
+    <string name="error_too_large">Število je preveliko ali premajhno</string>
+    <string name="menu">Meni</string>
+    <string name="save">Shrani</string>
+    <string name="delete">Izbriši</string>
+    <string name="cancel">Prekliči</string>
+</resources>

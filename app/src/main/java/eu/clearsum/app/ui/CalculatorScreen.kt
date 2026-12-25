@@ -21,6 +21,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,10 +32,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.clearsum.app.CalculatorState
@@ -80,36 +83,40 @@ fun CalculatorScreen(viewModel: CalculatorViewModel, onInfo: () -> Unit) {
                 InfoButton(onInfo)
                 Menu(onSelect = { dialog = it }, hasHistory = history.isNotEmpty())
             }
-            History(
-                if (repeated) history.drop(1) else history, symbols,
-                onRecall = { entry -> viewModel.update { recall(entry) } },
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-            )
-            Display(
-                state, selection, symbols,
-                onSelect = { range ->
-                    if (range.collapsed) viewModel.update { moveCursor(range.end) }
-                    selection = range
-                },
-                onEdit = { old, new -> viewModel.update { applyEdit(old, new, symbols) } },
-                onKey = ::pressKey,
-                onEquals = viewModel::finish,
-                onEditAgain = { viewModel.update { completed?.let { recall(it.entry) } ?: this } },
-                onCopy = { copy(context, it) },
-            )
+            LeftToRight {
+                History(
+                    if (repeated) history.drop(1) else history, symbols,
+                    onRecall = { entry -> viewModel.update { recall(entry) } },
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                )
+                Display(
+                    state, selection, symbols,
+                    onSelect = { range ->
+                        if (range.collapsed) viewModel.update { moveCursor(range.end) }
+                        selection = range
+                    },
+                    onEdit = { old, new -> viewModel.update { applyEdit(old, new, symbols) } },
+                    onKey = ::pressKey,
+                    onEquals = viewModel::finish,
+                    onEditAgain = { viewModel.update { completed?.let { recall(it.entry) } ?: this } },
+                    onCopy = { copy(context, it) },
+                )
+            }
         }
     }
     val keypad = @Composable { modifier: Modifier ->
-        Keypad(
-            decimal = symbols.decimal,
-            vatRate = rate?.let { formatExpression(it.toPlainString(), symbols) },
-            onKey = ::pressKey,
-            onClear = { viewModel.update { CalculatorState() } },
-            onEquals = viewModel::finish,
-            onVat = viewModel::vat,
-            onChangeRate = { dialog = Dialog.VAT_RATE },
-            modifier = modifier,
-        )
+        LeftToRight {
+            Keypad(
+                decimal = symbols.decimal,
+                vatRate = rate?.let { formatExpression(it.toPlainString(), symbols) },
+                onKey = ::pressKey,
+                onClear = { viewModel.update { CalculatorState() } },
+                onEquals = viewModel::finish,
+                onVat = viewModel::vat,
+                onChangeRate = { dialog = Dialog.VAT_RATE },
+                modifier = modifier,
+            )
+        }
     }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(LocalClearColors.current.page).safeDrawingPadding()) {
@@ -135,6 +142,11 @@ fun CalculatorScreen(viewModel: CalculatorViewModel, onInfo: () -> Unit) {
         null -> Unit
     }
 }
+
+/** Calculations and keys run from left to right in every language, also in Arabic. */
+@Composable
+private fun LeftToRight(content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, content = content)
 
 /** Pasting, cutting and deleting with a hardware keyboard change the text directly. */
 private fun CalculatorState.applyEdit(old: TextFieldValue, new: TextFieldValue, symbols: NumberSymbols): CalculatorState {

@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,6 +38,7 @@ import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -76,6 +78,7 @@ fun History(entries: List<HistoryEntry>, symbols: NumberSymbols, onRecall: (Hist
                     .heightIn(min = 48.dp)
                     .padding(horizontal = 20.dp, vertical = 12.dp),
                 color = LocalClearColors.current.body, fontSize = 17.sp, textAlign = TextAlign.End,
+                style = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr),
             )
         }
     }
@@ -107,7 +110,7 @@ fun Display(
                     .fillMaxWidth()
                     .clickable(onClickLabel = stringResource(R.string.history_edit), onClick = onEditAgain)
                     .padding(horizontal = 20.dp),
-                style = TextStyle(color = colors.body, textAlign = TextAlign.End),
+                style = TextStyle(color = colors.body, textAlign = TextAlign.End, textDirection = TextDirection.Ltr),
                 maxLines = 1, overflow = TextOverflow.StartEllipsis,
                 autoSize = TextAutoSize.StepBased(12.sp, 24.sp, 1.sp),
             )

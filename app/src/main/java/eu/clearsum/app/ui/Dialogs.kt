@@ -55,8 +55,9 @@ fun VatRateDialog(current: BigDecimal, symbols: NumberSymbols, onSave: (BigDecim
         title = { Text(stringResource(R.string.vat_rate)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
+                // The marks keep "19 %" in this order in right-to-left languages.
                 presets.forEachIndexed { index, preset ->
-                    Choice(formatExpression("${preset.toPlainString()}%", symbols), selected == index) { selected = index }
+                    Choice("\u2066" + formatExpression("${preset.toPlainString()}%", symbols) + "\u2069", selected == index) { selected = index }
                 }
                 Choice(stringResource(R.string.vat_rate_custom), selected < 0) { selected = -1 }
                 if (selected < 0) {

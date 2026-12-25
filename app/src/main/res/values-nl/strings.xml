@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input">Berekening</string>
+    <string name="key_clear">Alles wissen</string>
+    <string name="key_brackets">Haakjes</string>
+    <string name="key_percent">Procent</string>
+    <string name="key_divide">Gedeeld door</string>
+    <string name="key_times">Keer</string>
+    <string name="key_minus">Min</string>
+    <string name="key_plus">Plus</string>
+    <string name="key_decimal">Komma</string>
+    <string name="key_backspace">Laatste teken verwijderen</string>
+    <string name="key_equals">Is gelijk aan</string>
+    <string name="vat_add">+ %1$s %% btw</string>
+    <string name="vat_remove">− %1$s %% btw</string>
+    <string name="vat_add_spoken">%1$s procent btw erbij tellen</string>
+    <string name="vat_remove_spoken">%1$s procent btw eraf halen</string>
+    <string name="vat_change_rate">Btw-tarief wijzigen</string>
+    <string name="vat_amount">Btw %1$s</string>
+    <string name="vat_rate">Btw-tarief</string>
+    <string name="vat_rate_custom">Ander tarief</string>
+    <string name="vat_rate_percent">Tarief in procent</string>
+    <string name="vat_rate_hint">0 tot 100, maximaal twee decimalen</string>
+    <string name="history_edit">Berekening bewerken</string>
+    <string name="history_clear">Geschiedenis wissen</string>
+    <string name="history_clear_title">Geschiedenis wissen?</string>
+    <string name="history_clear_text">Alle opgeslagen berekeningen worden verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="copy_result">Resultaat kopiëren</string>
+    <string name="copied">Gekopieerd</string>
+    <string name="error_incomplete">De berekening is niet compleet</string>
+    <string name="error_division">Delen door 0 kan niet</string>
+    <string name="error_too_large">Het getal is te groot of te klein</string>
+    <string name="menu">Menu</string>
+    <string name="save">Opslaan</string>
+    <string name="delete">Verwijderen</string>
+    <string name="cancel">Annuleren</string>
+</resources>

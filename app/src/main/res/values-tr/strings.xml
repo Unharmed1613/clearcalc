@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input">Hesaplama</string>
+    <string name="key_clear">Tümünü temizle</string>
+    <string name="key_brackets">Parantez</string>
+    <string name="key_percent">Yüzde</string>
+    <string name="key_divide">Bölü</string>
+    <string name="key_times">Çarpı</string>
+    <string name="key_minus">Eksi</string>
+    <string name="key_plus">Artı</string>
+    <string name="key_decimal">Ondalık virgülü</string>
+    <string name="key_backspace">Son karakteri sil</string>
+    <string name="key_equals">Eşittir</string>
+    <string name="vat_add">+ %%%1$s KDV</string>
+    <string name="vat_remove">− %%%1$s KDV</string>
+    <string name="vat_add_spoken">Yüzde %1$s KDV ekle</string>
+    <string name="vat_remove_spoken">Yüzde %1$s KDV çıkar</string>
+    <string name="vat_change_rate">KDV oranını değiştir</string>
+    <string name="vat_amount">KDV %1$s</string>
+    <string name="vat_rate">KDV oranı</string>
+    <string name="vat_rate_custom">Başka oran</string>
+    <string name="vat_rate_percent">Yüzde olarak oran</string>
+    <string name="vat_rate_hint">0 ile 100 arası, en fazla iki ondalık basamak</string>
+    <string name="history_edit">Hesaplamayı düzenle</string>
+    <string name="history_clear">Geçmişi temizle</string>
+    <string name="history_clear_title">Geçmiş temizlensin mi?</string>
+    <string name="history_clear_text">Kayıtlı tüm hesaplamalar silinecek. Bu işlem geri alınamaz.</string>
+    <string name="copy_result">Sonucu kopyala</string>
+    <string name="copied">Kopyalandı</string>
+    <string name="error_incomplete">Hesaplama eksik</string>
+    <string name="error_division">0’a bölünemez</string>
+    <string name="error_too_large">Sayı çok büyük veya çok küçük</string>
+    <string name="menu">Menü</string>
+    <string name="save">Kaydet</string>
+    <string name="delete">Sil</string>
+    <string name="cancel">İptal</string>
+</resources>

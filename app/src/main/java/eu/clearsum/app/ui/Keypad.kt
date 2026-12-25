@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import eu.clearsum.app.R
@@ -145,7 +146,7 @@ private fun KeyButton(
         BasicText(
             label,
             modifier = if (spoken != null) Modifier.clearAndSetSemantics { } else Modifier,
-            style = TextStyle(color = content),
+            style = TextStyle(color = content, textDirection = TextDirection.Ltr),
             maxLines = 1,
             softWrap = false,
             autoSize = TextAutoSize.StepBased(8.sp, fitting.coerceIn(9f, maxFontSp).sp, 0.5.sp),

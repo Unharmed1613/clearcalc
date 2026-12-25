@@ -99,7 +99,8 @@ private val PASTED_NUMBER =
 private val GROUPED = Regex("""[1-9]\d{0,2}(\D\d{3})+""")
 
 /** Turns pasted text such as "1.234,50 €" into an expression; anything unknown is dropped. */
-fun sanitizePaste(text: String, symbols: NumberSymbols): String {
+fun sanitizePaste(pasted: String, symbols: NumberSymbols): String {
+    val text = toLatinDigits(pasted, symbols.decimal)
     val out = StringBuilder()
     var pos = 0
     while (pos < text.length) {

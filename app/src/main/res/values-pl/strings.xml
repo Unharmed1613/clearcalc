@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input">Obliczenie</string>
+    <string name="key_clear">Wyczyść wszystko</string>
+    <string name="key_brackets">Nawiasy</string>
+    <string name="key_percent">Procent</string>
+    <string name="key_divide">Podzielić przez</string>
+    <string name="key_times">Razy</string>
+    <string name="key_minus">Minus</string>
+    <string name="key_plus">Plus</string>
+    <string name="key_decimal">Przecinek</string>
+    <string name="key_backspace">Usuń ostatni znak</string>
+    <string name="key_equals">Równa się</string>
+    <string name="vat_add">+ %1$s %% VAT</string>
+    <string name="vat_remove">− %1$s %% VAT</string>
+    <string name="vat_add_spoken">Dolicz %1$s procent VAT</string>
+    <string name="vat_remove_spoken">Odlicz %1$s procent VAT</string>
+    <string name="vat_change_rate">Zmień stawkę VAT</string>
+    <string name="vat_amount">VAT %1$s</string>
+    <string name="vat_rate">Stawka VAT</string>
+    <string name="vat_rate_custom">Inna stawka</string>
+    <string name="vat_rate_percent">Stawka w procentach</string>
+    <string name="vat_rate_hint">Od 0 do 100, najwyżej dwa miejsca po przecinku</string>
+    <string name="history_edit">Edytuj obliczenie</string>
+    <string name="history_clear">Wyczyść historię</string>
+    <string name="history_clear_title">Wyczyścić historię?</string>
+    <string name="history_clear_text">Wszystkie zapisane obliczenia zostaną usunięte. Tego nie można cofnąć.</string>
+    <string name="copy_result">Kopiuj wynik</string>
+    <string name="copied">Skopiowano</string>
+    <string name="error_incomplete">Obliczenie jest niepełne</string>
+    <string name="error_division">Nie można dzielić przez 0</string>
+    <string name="error_too_large">Liczba jest za duża lub za mała</string>
+    <string name="menu">Menu</string>
+    <string name="save">Zapisz</string>
+    <string name="delete">Usuń</string>
+    <string name="cancel">Anuluj</string>
+</resources>

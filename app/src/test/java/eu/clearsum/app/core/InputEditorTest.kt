@@ -92,6 +92,8 @@ class InputEditorTest {
             "2*3 − 1 / 4" to "2×3-1÷4", "hello" to "", "1 234,5" to "1234.5", "Summe 5" to "5",
         )
         check(english, "1,234.5" to "1234.5", "1,234+1" to "1234+1", "1,234,567" to "1234567", "1.234" to "1.234", "1,5" to "1.5")
+        check(english, "١٬٢٣٤٫٥" to "1234.5", "٢٥٠+١٩٪" to "250+19%", "१२.५" to "12.5")
+        check(german, "١٢٫٣٤٥" to "12.345")
     }
 
     @Test fun copiedTextPastesBackUnchanged() {

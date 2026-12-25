@@ -7,8 +7,25 @@ data class NumberSymbols(val decimal: Char, val grouping: Char) {
     companion object {
         fun of(locale: Locale): NumberSymbols {
             val symbols = DecimalFormatSymbols.getInstance(locale)
+            // The app always shows the digits 0 to 9; separators made for other digits, such as the Arabic ones, don't fit them.
+            if (symbols.zeroDigit != '0') return NumberSymbols('.', ',')
             return NumberSymbols(symbols.decimalSeparator, symbols.groupingSeparator)
         }
+    }
+}
+
+/** Turns digits and separators of other scripts, such as "١٢٫٥", into 0 to 9 with [decimal] as the decimal separator. */
+fun toLatinDigits(text: String, decimal: Char): String = buildString {
+    for (c in text) {
+        append(
+            when {
+                c.isDigit() -> '0' + c.digitToInt()
+                c == '٫' -> decimal
+                c == '٬' -> if (decimal == '.') ',' else '.'
+                c == '٪' -> '%'
+                else -> c
+            },
+        )
     }
 }
 

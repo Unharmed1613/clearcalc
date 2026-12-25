@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input">عملية حسابية</string>
+    <string name="key_clear">مسح الكل</string>
+    <string name="key_brackets">أقواس</string>
+    <string name="key_percent">بالمئة</string>
+    <string name="key_divide">مقسومًا على</string>
+    <string name="key_times">ضرب</string>
+    <string name="key_minus">ناقص</string>
+    <string name="key_plus">زائد</string>
+    <string name="key_decimal">الفاصلة العشرية</string>
+    <string name="key_backspace">حذف الرمز الأخير</string>
+    <string name="key_equals">يساوي</string>
+    <string name="vat_add">+ %1$s %% ضريبة\u200E</string>
+    <string name="vat_remove">− %1$s %% ضريبة\u200E</string>
+    <string name="vat_add_spoken">إضافة ضريبة بنسبة %1$s بالمئة</string>
+    <string name="vat_remove_spoken">استخراج ضريبة بنسبة %1$s بالمئة</string>
+    <string name="vat_change_rate">تغيير نسبة الضريبة</string>
+    <string name="vat_amount">ضريبة \u2066%1$s\u2069</string>
+    <string name="vat_rate">نسبة الضريبة</string>
+    <string name="vat_rate_custom">نسبة أخرى</string>
+    <string name="vat_rate_percent">النسبة المئوية</string>
+    <string name="vat_rate_hint">من 0 إلى 100، بمنزلتين عشريتين كحد أقصى</string>
+    <string name="history_edit">تعديل العملية</string>
+    <string name="history_clear">مسح السجل</string>
+    <string name="history_clear_title">هل تريد مسح السجل؟</string>
+    <string name="history_clear_text">سيتم حذف جميع العمليات المحفوظة. لا يمكن التراجع عن ذلك.</string>
+    <string name="copy_result">نسخ النتيجة</string>
+    <string name="copied">تم النسخ</string>
+    <string name="error_incomplete">العملية غير مكتملة</string>
+    <string name="error_division">لا يمكن القسمة على 0</string>
+    <string name="error_too_large">العدد كبير جدًا أو صغير جدًا</string>
+    <string name="menu">القائمة</string>
+    <string name="save">حفظ</string>
+    <string name="delete">حذف</string>
+    <string name="cancel">إلغاء</string>
+</resources>

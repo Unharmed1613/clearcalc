@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input">Calcolo</string>
+    <string name="key_clear">Cancella tutto</string>
+    <string name="key_brackets">Parentesi</string>
+    <string name="key_percent">Percento</string>
+    <string name="key_divide">Diviso</string>
+    <string name="key_times">Per</string>
+    <string name="key_minus">Meno</string>
+    <string name="key_plus">Più</string>
+    <string name="key_decimal">Virgola</string>
+    <string name="key_backspace">Elimina l’ultimo carattere</string>
+    <string name="key_equals">Uguale</string>
+    <string name="vat_add">+ %1$s %% IVA</string>
+    <string name="vat_remove">− %1$s %% IVA</string>
+    <string name="vat_add_spoken">Aggiungi IVA al %1$s percento</string>
+    <string name="vat_remove_spoken">Scorpora IVA al %1$s percento</string>
+    <string name="vat_change_rate">Cambia aliquota IVA</string>
+    <string name="vat_amount">IVA %1$s</string>
+    <string name="vat_rate">Aliquota IVA</string>
+    <string name="vat_rate_custom">Altra aliquota</string>
+    <string name="vat_rate_percent">Aliquota in percentuale</string>
+    <string name="vat_rate_hint">Da 0 a 100, massimo due decimali</string>
+    <string name="history_edit">Modifica calcolo</string>
+    <string name="history_clear">Cancella cronologia</string>
+    <string name="history_clear_title">Cancellare la cronologia?</string>
+    <string name="history_clear_text">Tutti i calcoli salvati verranno eliminati. L’operazione non può essere annullata.</string>
+    <string name="copy_result">Copia risultato</string>
+    <string name="copied">Copiato</string>
+    <string name="error_incomplete">Il calcolo è incompleto</string>
+    <string name="error_division">Impossibile dividere per 0</string>
+    <string name="error_too_large">Il numero è troppo grande o troppo piccolo</string>
+    <string name="menu">Menu</string>
+    <string name="save">Salva</string>
+    <string name="delete">Elimina</string>
+    <string name="cancel">Annulla</string>
+</resources>

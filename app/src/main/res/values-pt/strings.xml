@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input">Cálculo</string>
+    <string name="key_clear">Limpar tudo</string>
+    <string name="key_brackets">Parênteses</string>
+    <string name="key_percent">Por cento</string>
+    <string name="key_divide">Dividido por</string>
+    <string name="key_times">Vezes</string>
+    <string name="key_minus">Menos</string>
+    <string name="key_plus">Mais</string>
+    <string name="key_decimal">Vírgula</string>
+    <string name="key_backspace">Apagar o último caractere</string>
+    <string name="key_equals">Igual</string>
+    <string name="vat_add">+ %1$s %% imposto</string>
+    <string name="vat_remove">− %1$s %% imposto</string>
+    <string name="vat_add_spoken">Somar %1$s por cento de imposto</string>
+    <string name="vat_remove_spoken">Retirar %1$s por cento de imposto</string>
+    <string name="vat_change_rate">Alterar a alíquota</string>
+    <string name="vat_amount">Imposto %1$s</string>
+    <string name="vat_rate">Alíquota do imposto</string>
+    <string name="vat_rate_custom">Outra alíquota</string>
+    <string name="vat_rate_percent">Alíquota em porcentagem</string>
+    <string name="vat_rate_hint">De 0 a 100, com até duas casas decimais</string>
+    <string name="history_edit">Editar cálculo</string>
+    <string name="history_clear">Limpar histórico</string>
+    <string name="history_clear_title">Limpar o histórico?</string>
+    <string name="history_clear_text">Todos os cálculos salvos serão excluídos. Não é possível desfazer.</string>
+    <string name="copy_result">Copiar resultado</string>
+    <string name="copied">Copiado</string>
+    <string name="error_incomplete">O cálculo está incompleto</string>
+    <string name="error_division">Não é possível dividir por 0</string>
+    <string name="error_too_large">O número é grande ou pequeno demais</string>
+    <string name="menu">Menu</string>
+    <string name="save">Salvar</string>
+    <string name="delete">Excluir</string>
+    <string name="cancel">Cancelar</string>
+</resources>

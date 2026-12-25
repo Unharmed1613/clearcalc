@@ -3,6 +3,7 @@ package eu.clearsum.app.core
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.math.BigDecimal
+import java.util.Locale
 
 class CalculatorTest {
     private fun result(expression: String, carry: Carry? = null): String =
@@ -94,5 +95,18 @@ class CalculatorTest {
         assertEquals("1,5E−20", formatExpression("1.5E-20", german))
         assertEquals("0,", formatExpression("0.", german))
         assertEquals("297,50", formatExpression("297.50", german))
+    }
+
+    @Test fun separatorsFitTheDigits() {
+        assertEquals(NumberSymbols(',', '.'), NumberSymbols.of(Locale.GERMANY))
+        for (tag in listOf("ar-EG", "fa-IR", "hi-IN", "zh-Hant-TW")) {
+            assertEquals(tag, NumberSymbols('.', ','), NumberSymbols.of(Locale.forLanguageTag(tag)))
+        }
+    }
+
+    @Test fun rateInOtherDigits() {
+        assertEquals(BigDecimal("12.5"), parseRate("١٢٫٥"))
+        assertEquals(BigDecimal("18"), parseRate("१८"))
+        assertEquals(null, parseRate("١٠١"))
     }
 }

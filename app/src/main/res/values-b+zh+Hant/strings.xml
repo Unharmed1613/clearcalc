@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input">算式</string>
+    <string name="key_clear">全部清除</string>
+    <string name="key_brackets">括號</string>
+    <string name="key_percent">百分比</string>
+    <string name="key_divide">除以</string>
+    <string name="key_times">乘以</string>
+    <string name="key_minus">減</string>
+    <string name="key_plus">加</string>
+    <string name="key_decimal">小數點</string>
+    <string name="key_backspace">刪除最後一個字元</string>
+    <string name="key_equals">等於</string>
+    <string name="vat_add">+ %1$s %% 加值稅</string>
+    <string name="vat_remove">− %1$s %% 加值稅</string>
+    <string name="vat_add_spoken">加上百分之 %1$s 的加值稅</string>
+    <string name="vat_remove_spoken">扣除百分之 %1$s 的加值稅</string>
+    <string name="vat_change_rate">變更加值稅稅率</string>
+    <string name="vat_amount">加值稅 %1$s</string>
+    <string name="vat_rate">加值稅稅率</string>
+    <string name="vat_rate_custom">其他稅率</string>
+    <string name="vat_rate_percent">稅率（百分比）</string>
+    <string name="vat_rate_hint">0 到 100，最多兩位小數</string>
+    <string name="history_edit">編輯算式</string>
+    <string name="history_clear">清除歷史記錄</string>
+    <string name="history_clear_title">要清除歷史記錄嗎？</string>
+    <string name="history_clear_text">所有已儲存的計算都會刪除，而且無法復原。</string>
+    <string name="copy_result">複製結果</string>
+    <string name="copied">已複製</string>
+    <string name="error_incomplete">算式不完整</string>
+    <string name="error_division">不能除以 0</string>
+    <string name="error_too_large">數字太大或太小</string>
+    <string name="menu">選單</string>
+    <string name="save">儲存</string>
+    <string name="delete">刪除</string>
+    <string name="cancel">取消</string>
+</resources>

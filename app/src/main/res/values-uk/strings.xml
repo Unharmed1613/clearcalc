@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input">Обчислення</string>
+    <string name="key_clear">Очистити все</string>
+    <string name="key_brackets">Дужки</string>
+    <string name="key_percent">Відсоток</string>
+    <string name="key_divide">Поділити на</string>
+    <string name="key_times">Помножити на</string>
+    <string name="key_minus">Мінус</string>
+    <string name="key_plus">Плюс</string>
+    <string name="key_decimal">Кома</string>
+    <string name="key_backspace">Видалити останній символ</string>
+    <string name="key_equals">Дорівнює</string>
+    <string name="vat_add">+ %1$s %% ПДВ</string>
+    <string name="vat_remove">− %1$s %% ПДВ</string>
+    <string name="vat_add_spoken">Додати ПДВ %1$s відсотків</string>
+    <string name="vat_remove_spoken">Виділити ПДВ %1$s відсотків</string>
+    <string name="vat_change_rate">Змінити ставку ПДВ</string>
+    <string name="vat_amount">ПДВ %1$s</string>
+    <string name="vat_rate">Ставка ПДВ</string>
+    <string name="vat_rate_custom">Інша ставка</string>
+    <string name="vat_rate_percent">Ставка у відсотках</string>
+    <string name="vat_rate_hint">Від 0 до 100, не більше двох знаків після коми</string>
+    <string name="history_edit">Змінити обчислення</string>
+    <string name="history_clear">Очистити історію</string>
+    <string name="history_clear_title">Очистити історію?</string>
+    <string name="history_clear_text">Усі збережені обчислення буде видалено. Цю дію не можна скасувати.</string>
+    <string name="copy_result">Копіювати результат</string>
+    <string name="copied">Скопійовано</string>
+    <string name="error_incomplete">Обчислення не завершено</string>
+    <string name="error_division">На 0 ділити не можна</string>
+    <string name="error_too_large">Число завелике або замале</string>
+    <string name="menu">Меню</string>
+    <string name="save">Зберегти</string>
+    <string name="delete">Видалити</string>
+    <string name="cancel">Скасувати</string>
+</resources>
