@@ -31,10 +31,7 @@
     <string name="error_division">Durch 0 kann man nicht teilen</string>
     <string name="error_too_large">Die Zahl ist zu groß oder zu klein</string>
     <string name="menu">Menü</string>
-    <string name="info">Info</string>
-    <string name="info_text">Version %1$s\n\n© 2026 Timo Genzen. Alle Rechte vorbehalten.\n\nDer Quellcode ist unter github.com/Unharmed1613/clearsum öffentlich und darf angesehen und geprüft werden. Jede andere Nutzung des Codes braucht eine schriftliche Erlaubnis.\n\nclearsum enthält Bibliotheken von AndroidX und Kotlin unter der Apache-Lizenz 2.0.\n\nKeine Werbung, kein Konto, kein Internetzugriff. Dein Verlauf bleibt auf diesem Gerät.</string>
     <string name="save">Speichern</string>
     <string name="delete">Löschen</string>
     <string name="cancel">Abbrechen</string>
-    <string name="close">Schließen</string>
 </resources>

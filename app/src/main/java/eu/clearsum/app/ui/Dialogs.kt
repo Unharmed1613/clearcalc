@@ -21,7 +21,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
@@ -88,16 +87,4 @@ private fun Choice(label: String, selected: Boolean, onClick: () -> Unit) = Row(
 ) {
     RadioButton(selected, onClick = null)
     Text(label, Modifier.padding(start = 12.dp))
-}
-
-@Composable
-fun InfoDialog(onDismiss: () -> Unit) {
-    val context = LocalContext.current
-    val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.app_name)) },
-        text = { Text(stringResource(R.string.info_text, version), Modifier.verticalScroll(rememberScrollState())) },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
-    )
 }

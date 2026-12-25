@@ -1,6 +1,9 @@
 package eu.clearsum.app
 
 import android.app.Application
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
@@ -28,6 +31,9 @@ class CalculatorViewModel(app: Application, private val saved: SavedStateHandle)
 
     /** Null until loaded, so a quick tap never uses the wrong rate. */
     val vatRate: StateFlow<BigDecimal?> = vatSettings.rate.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** The info page covers the calculator. Lives here, so that it stays open when the device is turned. */
+    var infoOpen by mutableStateOf(false)
 
     fun update(change: CalculatorState.() -> CalculatorState) {
         val state = _state.value.change()

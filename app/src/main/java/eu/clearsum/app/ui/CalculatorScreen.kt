@@ -46,10 +46,10 @@ import eu.clearsum.app.core.formatExpression
 import eu.clearsum.app.core.sanitizePaste
 import eu.clearsum.app.ui.theme.LocalClearColors
 
-private enum class Dialog { CLEAR_HISTORY, VAT_RATE, INFO }
+private enum class Dialog { CLEAR_HISTORY, VAT_RATE }
 
 @Composable
-fun CalculatorScreen(viewModel: CalculatorViewModel) {
+fun CalculatorScreen(viewModel: CalculatorViewModel, onInfo: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val history by viewModel.history.collectAsStateWithLifecycle()
     val rate by viewModel.vatRate.collectAsStateWithLifecycle()
@@ -76,7 +76,10 @@ fun CalculatorScreen(viewModel: CalculatorViewModel) {
             // The finished calculation is on the display already, so it is not repeated right above it.
             val newest = history.firstOrNull()
             val repeated = newest != null && newest.copy(id = 0) == state.completed?.entry
-            Menu(onSelect = { dialog = it }, hasHistory = history.isNotEmpty(), Modifier.align(Alignment.End))
+            Row(Modifier.align(Alignment.End)) {
+                InfoButton(onInfo)
+                Menu(onSelect = { dialog = it }, hasHistory = history.isNotEmpty())
+            }
             History(
                 if (repeated) history.drop(1) else history, symbols,
                 onRecall = { entry -> viewModel.update { recall(entry) } },
@@ -129,7 +132,6 @@ fun CalculatorScreen(viewModel: CalculatorViewModel) {
     when (dialog) {
         Dialog.CLEAR_HISTORY -> ClearHistoryDialog(viewModel::clearHistory) { dialog = null }
         Dialog.VAT_RATE -> rate?.let { VatRateDialog(it, symbols, viewModel::setVatRate) { dialog = null } }
-        Dialog.INFO -> InfoDialog { dialog = null }
         null -> Unit
     }
 }
@@ -157,6 +159,16 @@ private fun copy(context: Context, text: String) {
 }
 
 @Composable
+private fun InfoButton(onClick: () -> Unit) {
+    IconButton(onClick) {
+        Image(
+            painterResource(R.drawable.info_page_info), stringResource(R.string.info_page_title),
+            colorFilter = ColorFilter.tint(LocalClearColors.current.heading),
+        )
+    }
+}
+
+@Composable
 private fun Menu(onSelect: (Dialog) -> Unit, hasHistory: Boolean, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
     val colors = LocalClearColors.current
@@ -175,10 +187,6 @@ private fun Menu(onSelect: (Dialog) -> Unit, hasHistory: Boolean, modifier: Modi
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.vat_rate)) },
                 onClick = { open = false; onSelect(Dialog.VAT_RATE) },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.info)) },
-                onClick = { open = false; onSelect(Dialog.INFO) },
             )
         }
     }
